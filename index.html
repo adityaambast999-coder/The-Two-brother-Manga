@@ -1,0 +1,521 @@
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Two Brothers</title>
+    <!-- Google Fonts (Cinzel & Noto Sans Devanagari) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ================= CSS SECTION ================= -->
+    <style>
+        /* बेसिक थीम और कलर वेरिएबल्स */
+        :root {
+            --bg-dark: #0b0c10;
+            --bg-card: #161822;
+            --gold: #d4af37;
+            --vyomesh-blue: #66fcf1;
+            --viraat-purple: #a855f7;
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Noto Sans Devanagari', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* नेविगेशन बार */
+        header {
+            background: rgba(11, 12, 16, 0.95);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* मोबाइल मेनू बटन */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: var(--bg-card);
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--gold);
+        }
+
+        /* हीरो सेक्शन */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            background: radial-gradient(circle at top, rgba(212, 175, 55, 0.15), var(--bg-dark) 70%);
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 680px;
+            color: #d1d5db;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #b8860b, var(--gold));
+            color: #000;
+            padding: 14px 32px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.25);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.45);
+        }
+
+        /* सामान्य सेक्शन स्टाइल */
+        section {
+            padding: 75px 20px;
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .section-line {
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+            margin: auto;
+            border-radius: 2px;
+        }
+
+        /* कहानी सेक्शन */
+        .story-box {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 15px;
+            border-left: 5px solid var(--gold);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .vyomesh-text { color: var(--vyomesh-blue); }
+        .viraat-text { color: var(--viraat-purple); }
+
+        .quote {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-style: italic;
+            color: var(--gold);
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* किरदार (Characters) ग्रिड */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .char-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 35px 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+            transition: transform 0.3s ease;
+        }
+
+        .char-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .vyomesh-card { border-top: 4px solid var(--vyomesh-blue); }
+        .viraat-card { border-top: 4px solid var(--viraat-purple); }
+
+        .char-icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .char-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+        }
+
+        .vyomesh-card h3 { color: var(--vyomesh-blue); }
+        .viraat-card h3 { color: var(--viraat-purple); }
+
+        .tags-container {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .weapon-tag {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--gold);
+        }
+
+        /* चैप्टर अकॉर्डियन */
+        .chapter-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .chapter-item {
+            background: var(--bg-card);
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            overflow: hidden;
+        }
+
+        .chapter-header {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--gold);
+            padding: 20px 25px;
+            text-align: left;
+            font-size: 1.15rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .chapter-header:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .chapter-content {
+            display: none;
+            padding: 15px 25px 22px;
+            color: #d1d5db;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .chapter-item.active .chapter-content {
+            display: block;
+        }
+
+        /* फुटर */
+        footer {
+            background: #07080a;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--text-muted);
+        }
+
+        .social-links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #fff;
+        }
+
+        /* मोबाइल स्क्रीन के लिए रिस्पॉन्सिव डिज़ाइन */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 2.3rem; }
+            .hero p { font-size: 1.05rem; }
+            .story-box { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HTML SECTION ================= -->
+    
+    <!-- नेविगेशन बार -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">The Two Brothers</a>
+            
+            <!-- डेस्कटॉप मेनू -->
+            <nav class="nav-links">
+                <a href="#story">कहानी</a>
+                <a href="#characters">किरदार</a>
+                <a href="#chapters">चैप्टर्स</a>
+                <a href="#contact">संपर्क</a>
+            </nav>
+
+            <!-- मोबाइल मेनू बटन -->
+            <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">☰</button>
+        </div>
+
+        <!-- मोबाइल ड्रॉपडाउन मेनू -->
+        <div id="mobile-menu" class="mobile-menu">
+            <a href="#story">कहानी</a>
+            <a href="#characters">किरदार</a>
+            <a href="#chapters">चैप्टर्स</a>
+            <a href="#contact">संपर्क</a>
+        </div>
+    </header>
+
+    <!-- हीरो सेक्शन -->
+    <div class="hero">
+        <h1>The Two Brothers</h1>
+        <p>महिना‍री राज्य के दो भाई—एक धर्म का रक्षक, दूसरा अंधेरे से जन्मा। जब रास्ते धर्म और अधर्म में बंट जाएं, तो क्या बचपन का वादा बचेगा?</p>
+        <a href="#chapters" class="btn">कहानी की झलक देखें ↓</a>
+    </div>
+
+    <!-- कहानी सेक्शन -->
+    <section id="story">
+        <div class="section-header">
+            <h2>कहानी का परिचय</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="story-box">
+            <p>
+                महिना‍री एक खुशहाल राज्य था, जहाँ धर्म और शांति का राज था। लेकिन एक रात, आसमान में दो तारे एक साथ गिरे—एक प्रकाश का और एक अंधेरे का। उसी रात दो भाइयों का जन्म हुआ: <strong class="vyomesh-text">व्योमेश</strong> और <strong class="viraat-text">विराट काल</strong>।
+            </p>
+            <p style="margin-top: 15px;">
+                दोनों साथ बड़े हुए, एक ही गुरु से शिक्षा ली और बचपन में कभी साथ न छोड़ने का वादा किया। लेकिन समय के साथ एक ने धर्म का रास्ता चुना और दूसरे ने अंधेरे को अपनी आज़ादी मान लिया।
+            </p>
+            <div class="quote">
+                "एक वादा था, दो किस्मत थी। एक भाई धर्म है, दूसरा अधर्म। लेकिन भाई तो भाई ही होता है।"
+            </div>
+        </div>
+    </section>
+
+    <!-- मुख्य किरदार -->
+    <section id="characters">
+        <div class="section-header">
+            <h2>मुख्य किरदार</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="cards-grid">
+            <!-- व्योमेश -->
+            <div class="char-card vyomesh-card">
+                <div class="char-icon">☀️</div>
+                <h3>व्योमेश (Vyomesh)</h3>
+                <p>प्रकाश से जन्मा धर्म का रक्षक। शांत, दयालु और ज़िम्मेदार—जो मानता है कि ताकत दूसरों को बचाने के लिए होती है, तोड़ने के लिए नहीं।</p>
+                <div class="tags-container">
+                    <span class="weapon-tag">कोदंड धनुष</span>
+                    <span class="weapon-tag">नंदका तलवार</span>
+                    <span class="weapon-tag">अनंत बंधन</span>
+                </div>
+            </div>
+
+            <!-- विराट काल -->
+            <div class="char-card viraat-card">
+                <div class="char-icon">🌑</div>
+                <h3>विराट काल (Viraat Kaal)</h3>
+                <p>अंधेरे से जन्मा योद्धा, जो धर्म को एक पिंजरा मानता है। उसका लक्ष्य धर्म को तोड़ना और अपनी आज़ादी पाना है।</p>
+                <div class="tags-container">
+                    <span class="weapon-tag">Void Blade 'Kaalanta'</span>
+                    <span class="weapon-tag">अंधेरे की शक्ति</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- चैप्टर प्रीव्यू -->
+    <section id="chapters">
+        <div class="section-header">
+            <h2>कहानी के पड़ाव (Chapters)</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="chapter-list">
+            <div class="chapter-item">
+                <button class="chapter-header" onclick="toggleChapter(this)">
+                    <span>पार्ट 1: जन्म और बचपन</span>
+                    <span class="icon">+</span>
+                </button>
+                <div class="chapter-content">
+                    महिना‍री में दो तारों का गिरना, व्योमेश और विराट काल का जन्म, और दोनों का एक साथ बड़ा होकर युद्ध कला सीखना।
+                </div>
+            </div>
+
+            <div class="chapter-item">
+                <button class="chapter-header" onclick="toggleChapter(this)">
+                    <span>पार्ट 2: पहाड़ी पर किया गया वादा</span>
+                    <span class="icon">+</span>
+                </button>
+                <div class="chapter-content">
+                    एक ढलती शाम दोनों भाइयों ने कसम खाई कि चाहे किस्मत कुछ भी करे, वे हमेशा एक-दूसरे और महिना‍री की रक्षा करेंगे।
+                </div>
+            </div>
+
+            <div class="chapter-item">
+                <button class="chapter-header" onclick="toggleChapter(this)">
+                    <span>पार्ट 3: दरार और भाई vs भाई</span>
+                    <span class="icon">+</span>
+                </button>
+                <div class="chapter-content">
+                    दरबार के फैसलों और सोच के टकराव ने दोनों भाइयों को अलग कर दिया। अब व्योमेश के सामने धर्म और भाई के बीच एक को चुनने की परीक्षा है।
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- फुटर -->
+    <footer id="contact">
+        <p>© 2026 The Two Brothers | लेखक: <strong style="color: #fff;">Aditya Ambast</strong></p>
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">YouTube</a>
+            <a href="#">Facebook</a>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT SECTION ================= -->
+    <script>
+        // मोबाइल मेनू खोलने और बंद करने का कोड
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            mobileMenuBtn.textContent = mobileMenu.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // चैप्टर अकॉर्डियन खोलने और बंद करने का कोड
+        function toggleChapter(button) {
+            const item = button.parentElement;
+            const icon = button.querySelector('.icon');
+
+            item.classList.toggle('active');
+
+            if (item.classList.contains('active')) {
+                icon.textContent = '−';
+            } else {
+                icon.textContent = '+';
+            }
+        }
+    </script>
+</body>
+</html>
+```
